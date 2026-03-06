@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+#bgvideo{
+position:fixed;
+right:0;
+bottom:0;
+min-width:100%;
+min-height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+z-index:-1;
+}
+
+/* BIRTHDAY TEXT */
+
+h1{
+margin-top:160px;
+font-size:65px;
+animation:glow 2s infinite alternate;
+}
+
+p{
+font-size:28px;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 40px pink;}
+}
+
+/* BUTTON */
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+}
+
+/* BALLOONS */
+
+.balloon{
+width:60px;
+height:80px;
+border-radius:50%;
+position:absolute;
+bottom:-100px;
+animation:floatUp linear infinite;
+}
+
+.balloon:after{
+content:"";
+width:2px;
+height:40px;
+background-color: blueviolet;
+position:absolute;
+left:29px;
+top:80px;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-1200px);}
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0);}
+100%{transform:translateY(1000px) rotate(360deg);}
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+color:red;
+font-size:24px;
+animation:heartMove linear infinite;
+}
+
+@keyframes heartMove{
+0%{transform:translateY(0);}
+100%{transform:translateY(-1000px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+
+<audio id="music" controls loop>
+  <source src="bday.song.MP4" type="audio/mp4">
+</audio>
+
+<div class="overlay"></div>
+
+<h1>Happy Birthday Baby Mehra ❤️</h1>
+
+<p>
+Wishing you love, happiness and endless smiles 🎉<br>
+You make my life beautiful.<br><br>
+Forever Yours — Vishnu Bharti
+</p>
+
+<button onclick="startParty()">Start Celebration 🎉</button>
+
+<script>
+
+function startParty(){
+
+/* BALLOONS */
+
+for(let i=0;i<25;i++){
+
+let b=document.createElement("div");
+b.className="balloon";
+
+let colors=["red","blue","yellow","pink","purple","green"];
+
+b.style.background=colors[Math.floor(Math.random()*colors.length)];
+b.style.left=Math.random()*100+"%";
+b.style.animationDuration=(6+Math.random()*6)+"s";
+
+document.body.appendChild(b);
+
+}
+
+/* CONFETTI */
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+
+let colors=["red","yellow","blue","green","pink","white"];
+
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+c.style.left=Math.random()*100+"%";
+c.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(c);
+
+}
+
+/* HEARTS */
+
+for(let i=0;i<30;i++){
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+h.style.bottom="0px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+</script>
+
+</body><style>
+body{
+  margin:0;
+  height:100vh;
+  text-align:center;
+  font-family:Arial;
+
+  /* Advanced birthday gradient background */
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 800% 800%;
+
+  animation: bgAnimation 12s ease infinite;
+}
+
+/* moving gradient animation */
+@keyframes bgAnimation {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+</style>
+</html>
